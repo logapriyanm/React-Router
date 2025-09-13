@@ -1,0 +1,23 @@
+export const userLoader = async()=>{
+    const res = await fetch("https://jsonplaceholder.typicode.com/users");
+     if(!res.ok){
+        throw Error(" Unable to load user");
+     }
+
+    const data = await res.json();
+    
+    return data;
+}
+
+export const useSingleLoader = async({params})=>{
+    const {id} = params;
+    const res = await fetch("https://jsonplaceholder.typicode.com/users" + id);
+if(!res.ok){
+        throw Error("User details not found");
+     }
+
+
+    const data = await res.json();
+    
+    return data;
+}
